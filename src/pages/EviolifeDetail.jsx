@@ -80,7 +80,28 @@ const featureLabels = [
     'Genetic Risk',
 ]
 
-// Every module that ships in the app. This is the product today — the genetic
+/**
+ * Génétique CTA lives here so the product page funnels visitors to the
+ * structured genetic test workflow instead of a generic contact dialog.
+ */
+function GeneticTestCTA() {
+    return (
+        <div className="mt-8 rounded-3xl border border-teal-200 bg-gradient-to-r from-teal-50 to-white p-6 sm:p-8">
+            <p className="text-xs font-black uppercase tracking-widest text-teal-600">Genetic risk assessment</p>
+            <h3 className="mt-1 text-xl font-black uppercase italic tracking-tighter text-slate-900">Request the whole exome screening</h3>
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-2xl">
+                See exactly how the process runs, fill the Mol TRF form, choose home collection in India or go through
+                your certified doctor, and pay securely in one place.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+                <a href="/#/genetic-test" className="rounded-2xl bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 text-sm font-black uppercase tracking-widest transition">How it works &amp; book</a>
+                <a href="/#/genetic-doctor" className="rounded-2xl border border-teal-600 text-teal-700 hover:bg-teal-50 px-6 py-3 text-sm font-black uppercase tracking-widest transition">I am a doctor</a>
+            </div>
+        </div>
+    )
+}
+
+// Every module that ships in the app. This is the product today - the genetic
 // test is one of these, not the headline.
 const appModules = [
     { icon: '📊', name: 'Dashboard', desc: 'Your health nerve centre: live stats, streaks and what needs attention today.' },
@@ -747,6 +768,11 @@ export default function EviolifeDetail() {
                         </div>
                     </div>
                 </div>
+            </section>
+
+            {/* Genetic test workflow */}
+            <section className="container">
+                <GeneticTestCTA />
             </section>
 
             {/* Bottom CTA */}
