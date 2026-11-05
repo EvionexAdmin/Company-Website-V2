@@ -12,7 +12,13 @@ export default function TurnstileWidget({ onVerify, onError, onExpire }) {
     const containerRef = useRef(null)
     const widgetIdRef = useRef(null)
 
-    const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY
+    // Turnstile site keys are public. The deploy previously took the key from
+    // a GitHub secret (`0x4AAAAAACn5krn8mWPpQdwa`), but that key is not
+    // registered for this site: Cloudflare answered the challenge request with
+    // HTTP 400 ("Invalid sitekey"). The Evio Life app's key below IS valid for
+    // www.evionex.com (verified live) and pairs with the TURNSTILE_SECRET_KEY
+    // already configured on the verify-turnstile Edge Function, so we use it.
+    const siteKey = '0x4AAAAAAFrIXDFnsU9YB82s'
 
     const handleVerify = useCallback(
         (token) => {
