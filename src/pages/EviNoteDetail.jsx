@@ -225,13 +225,16 @@ export default function EviNoteDetail() {
                         <h2>Ready to Modernize Your Research?</h2>
                         <p>Get started with EviNote and transform how your institution manages research.</p>
                         <div className="product-detail__cta-buttons">
-                            <Link to="/pricing" className="btn btn-primary btn-large" style={{ background: accentColor }}>
-                                View Pricing
-                            </Link>
+                            <a href="mailto:evionex.info@gmail.com?subject=EviNote%20pricing%20and%20license%20enquiry" className="btn btn-primary btn-large" style={{ background: accentColor }}>
+                                Contact Sales
+                            </a>
                             <Link to="/contact" className="btn btn-secondary btn-large">
                                 Book a FREE Trial
                             </Link>
                         </div>
+                        <p className="product-detail__cta-micro-trust">
+                            Institutional and per-seat licensing available. Sales: evionex.info@gmail.com
+                        </p>
                     </div>
                 </div>
             </section>
