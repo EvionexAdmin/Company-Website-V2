@@ -37,6 +37,14 @@ export default function TurnstileWidget({ onVerify, onError, onExpire }) {
     useEffect(() => {
         if (!containerRef.current) return
 
+        // A missing site key cannot be fixed by the visitor; surface it clearly
+        // instead of letting Cloudflare render its generic error.
+        if (!siteKey) {
+            containerRef.current.innerHTML =
+                '<p style="font-size:12px;opacity:0.7">CAPTCHA is temporarily unavailable. Please contact the administrator.</p>'
+            return
+        }
+
         const renderWidget = () => {
             // Prevent duplicate renders
             if (widgetIdRef.current != null) return

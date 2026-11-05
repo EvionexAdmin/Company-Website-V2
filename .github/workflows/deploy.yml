@@ -41,7 +41,10 @@ jobs:
           # working without renaming the repository secrets.
           VITE_EVIOLIFE_SUPABASE_URL: ${{ secrets.VITE_GENE_SETU_SUPABASE_URL }}
           VITE_EVIOLIFE_SUPABASE_ANON_KEY: ${{ secrets.VITE_GENE_SETU_SUPABASE_ANON_KEY }}
-          VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY }}
+          # Turnstile site keys are public (they are safe to embed in the page),
+          # so we fall back to the key shared with the Evio Life app instead of
+          # showing "Invalid sitekey" when the GitHub secret is not configured.
+          VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAFrIXDFnsU9YB82s' }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
