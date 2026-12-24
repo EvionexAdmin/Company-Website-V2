@@ -11,7 +11,7 @@
  * Run at build:  automatically via the "prebuild" npm hook
  */
 
-import { statSync, writeFileSync } from 'fs'
+import { existsSync, readdirSync, statSync, writeFileSync } from 'fs'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 
@@ -52,7 +52,32 @@ const routes = [
   { path: '/delete-account/',       src: 'public/delete-account/index.html', changefreq: 'yearly', priority: '0.4' },
 ]
 
-const urlEntries = routes
+/**
+ * Static health guides are generated into public/guides/ by
+ * marketing/growth/seo/build-seo.js. Discover them at build time so the
+ * sitemap always matches the pages actually deployed.
+ */
+function guideRoutes() {
+  const guidesDir = resolve(ROOT, 'public', 'guides')
+  if (!existsSync(guidesDir)) return []
+  const found = []
+  for (const entry of readdirSync(guidesDir)) {
+    const rel = `public/guides/${entry}/index.html`
+    const abs = resolve(ROOT, rel)
+    if (existsSync(abs) && statSync(abs).isFile()) {
+      found.push({ path: `/guides/${entry}/`, src: rel, changefreq: 'monthly', priority: '0.7' })
+    }
+  }
+  const hub = resolve(guidesDir, 'index.html')
+  if (existsSync(hub)) {
+    found.push({ path: '/guides/', src: 'public/guides/index.html', changefreq: 'weekly', priority: '0.8' })
+  }
+  return found
+}
+
+const allRoutes = [...routes, ...guideRoutes()]
+
+const urlEntries = allRoutes
   .map(({ path, src, changefreq, priority }) => {
     const mod = lastmod(src)
     return `
@@ -68,7 +93,7 @@ const urlEntries = routes
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <!--
   This file is auto-generated at build time by scripts/generate-sitemap.js.
-  DO NOT edit it manually — your changes will be overwritten on the next build.
+  DO NOT edit it manually: your changes will be overwritten on the next build.
   Each <lastmod> reflects the filesystem mtime of the corresponding source file.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -88,6 +113,6 @@ ${urlEntries}
 const outPath = resolve(ROOT, 'public', 'sitemap.xml')
 writeFileSync(outPath, sitemap, 'utf-8')
 console.log(`✅  sitemap.xml generated → ${outPath}`)
-routes.forEach(({ path, src }) =>
-  console.log(`   ${path.padEnd(30)} ← ${lastmod(src)}  (${src})`)
+allRoutes.forEach(({ path, src }) =>
+  console.log(`   ${path.padEnd(60)} <- ${lastmod(src)}  (${src})`)
 )

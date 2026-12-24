@@ -35,3 +35,19 @@ Key facts:
 
 - [Sitemap](https://www.evionex.com/sitemap.xml): Machine-readable XML sitemap of all public pages
 - [llms-full.txt](https://www.evionex.com/llms-full.txt): Extended information about Evionex, its products, and technical details for large language models
+
+<!-- EVIO-GUIDES:START -->
+## Health Guides
+
+> Plain language educational guides for Evio Life users. Informational only, not medical advice.
+
+- [Evio Life Health Guides](https://www.evionex.com/guides/): Hub listing all 36 guides by topic
+- [How to Read Nutrition Labels in India: A Practical Guide](https://www.evionex.com/guides/how-to-read-nutrition-labels-in-india/): Indian packaged food labels list values per 100 g or per serving, and the two are not always the same. This guide shows how to compare like with like before you log a meal.
+- [Protein Per Kg of Body Weight: What Indian Meals Can Deliver](https://www.evionex.com/guides/protein-per-kg-body-weight-indian-diet/): Protein needs vary with body weight, activity and life stage. Instead of copying a generic target, use your own body profile and daily log to see where your plate actually lands.
+- [Indian Thali Macro Breakdown: Logging a Everyday Meal](https://www.evionex.com/guides/indian-thali-macronutrient-breakdown/): A thali combines several components, so a single calorie figure hides the useful detail. Breaking it into parts makes logging fast and more accurate.
+- [Hidden Sugar in Packaged Indian Foods: Where to Look](https://www.evionex.com/guides/hidden-sugar-in-packaged-indian-foods/): Tea, biscuits, flavoured curd, sauces and breakfast cereals can carry more sugar than their packaging suggests. Reading the added sugar line helps you see it clearly.
+- [Vitamin D: Daily Sources and What a Blood Test Shows](https://www.evionex.com/guides/vitamin-d-deficiency-symptoms-and-sources/): Vitamin D is common to discuss in India because indoor work and sun exposure patterns vary widely. A blood test plus a food log gives more context than either alone.
+- [Iron Rich Indian Foods for Everyday Meals](https://www.evionex.com/guides/iron-rich-indian-foods-for-daily-meals/): Iron intake depends on both what you eat and how your body absorbs it. Pairing foods thoughtfully can make an everyday Indian plate more useful.
+- [Home Workouts Without Equipment: A Beginner Structure](https://www.evionex.com/guides/best-home-workouts-without-equipment-india/): You do not need a gym to build a consistent training habit. A small set of bodyweight movements, scheduled clearly, is enough to start.
+- [Muscle Group Training Splits Explained for Beginners](https://www.evionex.com/guides/muscle-group-training-split-for-beginners/): A split simply decides which muscle groups you train on which day. The best one is the one you can repeat without losing form or motivation.
+<!-- EVIO-GUIDES:END -->

@@ -622,6 +622,11 @@ export default function EviolifeDetail() {
                             </div>
                         ))}
                     </div>
+                    <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+                        <a href="/guides/" className="btn btn-secondary" rel="noopener">
+                            Explore Health Guides
+                        </a>
+                    </div>
                 </div>
             </section>
 

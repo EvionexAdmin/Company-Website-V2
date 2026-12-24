@@ -47,6 +47,7 @@ export default function Footer() {
                             <li><Link to="/products">EviNote</Link></li>
                             <li><Link to="/products">Luminary</Link></li>
                             <li><Link to="/products">Eviolife</Link></li>
+                            <li><a href="/guides/">Health Guides</a></li>
                             <li><Link to="/pricing">Pricing</Link></li>
                         </ul>
                     </div>
