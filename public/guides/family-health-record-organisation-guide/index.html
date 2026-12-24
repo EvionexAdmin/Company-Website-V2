@@ -4,61 +4,254 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Family Health Record Organisation: A Simple Household System</title>
-<meta name="description" content="Most households keep prescriptions, lab PDFs and discharge summaries in several places. A single structure means the right document is found in seconds.">
+<meta name="description" content="A good household health system keeps one folder per person, then sorts documents into simple categories such as reports, prescriptions and scans. Naming files with the date and test type makes search reliable months later. Exporting an annual backup ensures the family owns a copy outside any single app.">
 <link rel="canonical" href="https://www.evionex.com/guides/family-health-record-organisation-guide/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-    :root{--ink:#0b1c22;--muted:#5b7075;--teal:#0d9488;--mint:#d8f3ec;--line:#dce7e4;--paper:#f7faf9}
-    *{box-sizing:border-box}
-    body{margin:0;font:16px/1.65 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-    .wrap{max-width:820px;margin:0 auto;padding:0 24px}
-    header{background:#08252c;color:#fff;padding:18px 0}
-    header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    header a{color:#5eead4;text-decoration:none;font-weight:600}
-    .brand{color:#fff;font-size:20px;font-weight:700;letter-spacing:.2px}
-    nav{font-size:14px}
-    main{background:#fff;padding:36px 0 60px}
-    .crumb{font-size:13px;color:var(--muted);margin-bottom:18px}
-    .crumb a{color:var(--teal);text-decoration:none}
-    h1{font-size:34px;line-height:1.2;margin:0 0 16px}
-    .lead{font-size:18px;color:var(--muted);margin:0 0 28px}
-    h2{font-size:22px;margin:32px 0 12px}
-    ul{padding-left:22px}
-    li{margin:0 0 12px}
-    .qa{border-top:1px solid var(--line);padding:16px 0}
-    .qa h3{font-size:17px;margin:0 0 6px}
-    .qa p{margin:0;color:#33484d}
-    .cta{background:var(--mint);border-radius:14px;padding:24px;margin:36px 0}
-    .cta h2{margin:0 0 8px;color:#0f766e}
-    .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:11px 20px;border-radius:8px;font-weight:600;margin-top:10px}
-    .related a{color:var(--teal);text-decoration:none;font-weight:600}
-    .related ul{list-style:none;padding:0;display:grid;gap:8px}
-    .disclaimer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:36px}
-    footer{background:#08252c;color:#a9c3c4;padding:24px 0;font-size:13px}
-    footer a{color:#5eead4}
+    :root{--cyan:#00D4C8;--cyan-hover:#00BDB3;--navy:#0A1628;--deep:#0D1B2E;--slate:#1A2942;--surface:#15243D;--ink:#FFFFFF;--sec:#B8C5D6;--muted:#8B9DB5;--line:rgba(255,255,255,.1);--subtle:rgba(255,255,255,.06);--glow:0 0 24px rgba(0,212,200,.16)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+    body{font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--sec);background:var(--navy);line-height:1.7;font-size:16px}
+    h1,h2,h3,h4{font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);line-height:1.25;letter-spacing:-.015em}
+    a{color:var(--cyan);text-decoration:none;transition:color .18s ease}
+    a:hover{color:var(--cyan-hover)}
+    img{max-width:100%;height:auto;display:block}
+    .container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+    .topbar{background:rgba(10,22,40,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--subtle);position:sticky;top:0;z-index:50}
+    .topbar .container{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;font-size:19px;letter-spacing:.2px}
+    .brand img:first-child{width:30px;height:30px;object-fit:contain}
+    .brand img:last-child{height:18px;width:auto}
+    .nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:500}
+    .nav a{color:var(--sec)}
+    .nav a.active{color:var(--cyan)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;padding:13px 26px;border-radius:10px;border:1px solid transparent;transition:all .2s ease;line-height:1}
+    .btn-primary{background:var(--cyan);color:var(--navy)}
+    .btn-primary:hover{background:var(--cyan-hover);color:var(--navy);box-shadow:var(--glow);transform:translateY(-2px)}
+    .btn-secondary{background:var(--slate);color:var(--ink);border-color:var(--line)}
+    .btn-secondary:hover{border-color:var(--cyan);color:var(--ink);transform:translateY(-2px)}
+    .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:rgba(0,212,200,.12);border:1px solid rgba(0,212,200,.28);color:var(--cyan)}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 0%,rgba(0,212,200,.13),transparent 55%),linear-gradient(180deg,var(--deep),var(--navy));border-bottom:1px solid var(--subtle);padding:52px 0 64px}
+    .crumb{font-size:13px;color:var(--muted);margin-bottom:24px}
+    .crumb a{color:var(--cyan)}
+    h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700;margin:18px 0 18px;max-width:760px}
+    .lead{font-size:18px;color:var(--sec);max-width:740px}
+    .meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:13px;color:var(--muted)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+    .answer-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:30px;box-shadow:0 8px 40px rgba(0,0,0,.25)}
+    .answer-card h2{font-size:15px;text-transform:uppercase;letter-spacing:.09em;color:var(--cyan);margin-bottom:12px}
+    .answer-card p{color:var(--ink);font-size:17px;line-height:1.65}
+    .phone-stage{display:flex;justify-content:center;position:relative}
+    .phone-stage:before{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,200,.22),transparent 70%);filter:blur(24px)}
+    .phone{position:relative;width:min(300px,80vw);background:#07111f;border:8px solid #1d2e46;border-radius:36px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.55),var(--glow)}
+    .phone img{border-radius:26px;width:100%}
+    .phone-cap{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+    main{padding:64px 0 80px}
+    section{margin-bottom:64px}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+    h2{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:700;margin-bottom:18px}
+    h3{font-size:18px;font-weight:600;margin-bottom:8px}
+    .prose{max-width:860px;font-size:17px}
+    .prose p{margin-bottom:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .card{background:var(--surface);border:1px solid var(--subtle);border-radius:16px;padding:24px}
+    .card:hover{border-color:rgba(0,212,200,.32);box-shadow:var(--glow)}
+    .step-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(0,212,200,.14);color:var(--cyan);font-weight:700;margin-bottom:14px}
+    .mistake{border-left:3px solid #F2A65A;background:var(--surface);border-radius:0 14px 14px 0;padding:20px 24px}
+    .callout{background:linear-gradient(135deg,rgba(0,212,200,.1),var(--surface));border:1px solid rgba(0,212,200,.25);border-radius:18px;padding:28px}
+    .editorial{display:grid;grid-template-columns:1fr .9fr;gap:36px;align-items:center;background:var(--deep);border:1px solid var(--line);border-radius:20px;padding:28px}
+    .editorial img{border-radius:14px;width:100%;max-height:300px;object-fit:cover;border:1px solid var(--line)}
+    table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:14px;overflow:hidden;font-size:15px}
+    th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--subtle)}
+    th{color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:.08em;background:rgba(0,212,200,.06)}
+    tr:last-child td{border-bottom:none}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .shot{background:var(--surface);border:1px solid var(--subtle);border-radius:16px;padding:14px}
+    .shot img{border-radius:11px;width:100%;max-height:360px;object-fit:contain;object-position:top;background:#07111f}
+    .shot p{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+    .feature{background:radial-gradient(circle at 90% 10%,rgba(0,212,200,.16),transparent 55%),var(--surface);border:1px solid rgba(0,212,200,.3);border-radius:20px;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+    .feature ul{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+    .feature li:before{content:'✓';color:var(--cyan);font-weight:700;margin-right:10px}
+    video{width:100%;border-radius:12px;border:1px solid var(--line);background:#07111f}
+    .week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .week div{display:flex;gap:12px;background:var(--surface);border:1px solid var(--subtle);border-radius:12px;padding:16px}
+    .week span{color:var(--cyan);font-weight:700;white-space:nowrap}
+    details{background:var(--surface);border:1px solid var(--subtle);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+    summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:'+';float:right;color:var(--cyan);font-size:20px;line-height:1}
+    details[open] summary:after{content:'−'}
+    details p{margin-top:12px;color:var(--sec)}
+    .takeaways{list-style:none;display:grid;gap:12px}
+    .takeaways li:before{content:'✓';color:var(--cyan);font-weight:700;margin-right:12px}
+    .related .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+    .related img{width:100%;height:130px;object-fit:contain;object-position:top;background:#07111f;padding:10px}
+    .related .card-body{padding:18px}
+    .related h3{font-size:16px}
+    .disclaimer{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:20px 24px;font-size:13px;color:var(--muted)}
+    footer{background:var(--deep);border-top:1px solid var(--subtle);padding:40px 0;font-size:14px}
+    footer .container{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+    .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+    .search{margin:0 0 32px;max-width:520px}
+    .search input{width:100%;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;outline:none}
+    .search input:focus{border-color:var(--cyan);box-shadow:var(--glow)}
+    .pillar-card{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+    .pillar-card img{width:64px;height:96px;object-fit:contain;object-position:top;border-radius:8px;background:#07111f}
+    @media(max-width:900px){.hero-grid,.editorial,.feature,.grid-2,.grid-3,.gallery,.week{grid-template-columns:1fr}.phone-stage{margin-top:24px}}
   </style>
 </head>
 <body>
-<header><div class="wrap"><span class="brand">Evionex Guides</span><nav><a href="https://www.evionex.com/products/eviolife">Evio Life</a> &nbsp; <a href="https://www.evionex.com/guides/">All guides</a></nav></div></header>
-<main><div class="wrap">
-<p class="crumb"><a href="https://www.evionex.com/">Home</a> / <a href="https://www.evionex.com/guides/">Guides</a> / Family</p>
-<h1>Family Health Record Organisation: A Simple Household System</h1>
-<p class="lead">Most households keep prescriptions, lab PDFs and discharge summaries in several places. A single structure means the right document is found in seconds.</p>
-<h2>What to know</h2>
-<ul><li>Separate records by family member first, then by category such as reports, prescriptions and scans.</li><li>Name files with the date and test type when you upload them so search works later.</li><li>Review and archive old documents once a year to keep the active timeline clean.</li></ul>
-<h2>Common questions</h2>
-<div class="qa"><h3>Can I keep documents for several people in one account?</h3><p>Yes. Family groups let each member keep a distinct, permissioned record.</p></div><div class="qa"><h3>Are scanned documents searchable?</h3><p>You can organise uploads by title and date, and keep the original file in the repository.</p></div>
-<div class="cta">
-  <h2>Track this in Evio Life</h2>
-  <p>Use <strong>Repository and family groups</strong> to keep your daily logs, reports and reminders in one permissioned health timeline.</p>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.evionex.genesetu" rel="noopener">Get Evio Life on Google Play</a>
+<div class="topbar"><div class="container">
+  <a class="brand" href="https://www.evionex.com/"><img src="/guides/images/evionex-logo.png" alt="Evionex"><img src="/guides/images/evionex-text.png" alt="Evionex"></a>
+  <nav class="nav"><a href="https://www.evionex.com/">Home</a><a href="https://www.evionex.com/products">Products</a><a href="https://www.evionex.com/products/eviolife">Eviolife</a><a class="active" href="https://www.evionex.com/guides/">Health Guides</a><a href="https://www.evionex.com/contact">Contact</a></nav>
+</div></div>
+
+<div class="hero">
+  <div class="container">
+    <p class="crumb"><a href="https://www.evionex.com/">Home</a> / <a href="https://www.evionex.com/guides/">Health Guides</a> / Family</p>
+    <div class="hero-grid">
+      <div>
+        <span class="pill">Family</span>
+        <h1>Family Health Record Organisation: A Simple Household System</h1>
+        <p class="lead">Most households keep prescriptions, lab PDFs and discharge summaries in several places. A single structure means the right document is found in seconds.</p>
+        <div class="meta"><span>Evio Life Guides</span><span>·</span><span>581 words</span><span>·</span><span>Educational information only</span></div>
+        <div class="answer-card"><h2>Quick answer</h2><p>A good household health system keeps one folder per person, then sorts documents into simple categories such as reports, prescriptions and scans. Naming files with the date and test type makes search reliable months later. Exporting an annual backup ensures the family owns a copy outside any single app.</p></div>
+      </div>
+      <div class="phone-stage">
+        <div>
+          <div class="phone"><img src="/guides/images/family.webp" alt="Evio Life family screen" width="520" height="1100"></div>
+          <p class="phone-cap">Repository and family groups in Evio Life</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="related">
-  <h2>Related guides</h2>
-  <ul><li><a href="https://www.evionex.com/guides/how-to-organise-family-medicine-schedules/">How to Organise Medicine Schedules for a Family</a></li><li><a href="https://www.evionex.com/guides/parent-mode-child-health-milestone-tracking/">Parent Mode: Tracking Child Milestones and Daily Habits</a></li><li><a href="https://www.evionex.com/guides/how-to-share-health-records-with-a-doctor/">How to Share Health Records With a Doctor Before an Appointment</a></li></ul>
-</div>
-<p class="disclaimer">Educational information only. Evio Life is a health record and habit tool, not a medical device or diagnostic service. Always discuss test results, symptoms and treatment decisions with a qualified clinician.</p>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Family Health Record Organisation: A Simple Household System","description":"Most households keep prescriptions, lab PDFs and discharge summaries in several places. A single structure means the right document is found in seconds.","mainEntityOfPage":"https://www.evionex.com/guides/family-health-record-organisation-guide/","author":{"@type":"Organization","name":"Evionex Private Limited","url":"https://www.evionex.com"},"publisher":{"@type":"Organization","name":"Evionex Private Limited","url":"https://www.evionex.com"},"about":"Family","inLanguage":"en-IN"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I keep documents for several people in one account?","acceptedAnswer":{"@type":"Answer","text":"Yes. Family groups let each member keep a distinct, permissioned record."}},{"@type":"Question","name":"Are scanned documents searchable?","acceptedAnswer":{"@type":"Answer","text":"You can organise uploads by title and date, and keep the original file in the repository."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.evionex.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.evionex.com/guides/"},{"@type":"ListItem","position":3,"name":"Family Health Record Organisation: A Simple Household System","item":"https://www.evionex.com/guides/family-health-record-organisation-guide/"}]}]</script>
+
+<main><div class="container">
+  <section>
+    <p class="eyebrow">Why this matters</p>
+    <h2>Understanding the signal behind the numbers</h2>
+    <div class="prose"><p>Health documents arrive from hospitals, labs, pharmacies and messaging apps, and they are easy to lose when stored in camera rolls. A simple structure takes one afternoon to set up and saves hours during appointments, insurance paperwork or a second opinion. The key is consistency, not an elaborate filing scheme.</p></div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Step by step</p>
+    <h2>A practical way to start</h2>
+    <div class="grid-2">
+      <div class="card"><span class="step-num">1</span><p>Create one folder or profile for each family member before sorting any documents.</p></div><div class="card"><span class="step-num">2</span><p>Use three categories for everyone: reports, prescriptions and scans or discharge summaries.</p></div><div class="card"><span class="step-num">3</span><p>Rename each file with the collection date and test or visit type before filing it.</p></div><div class="card"><span class="step-num">4</span><p>Set a yearly calendar reminder to export your repository and check that your backup is readable.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Common mistakes</p>
+    <h2>What trips people up</h2>
+    <div class="grid-3">
+      <div class="mistake"><p>Keeping every document in one shared gallery where names and dates get lost.</p></div><div class="mistake"><p>Saving screenshots of reports instead of the original PDF, which cuts off small print and reference ranges.</p></div><div class="mistake"><p>Never exporting a backup, so a phone upgrade or account issue puts the whole archive at risk.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="editorial">
+      <div>
+        <p class="eyebrow">The Indian context</p>
+        <h2>Why local habits change the approach</h2>
+        <div class="prose"><p>Indian families frequently keep documents for parents, children and sometimes extended relatives, and medical papers are often shared in family WhatsApp groups. Moving the important originals into a structured, permissioned record turns those scattered forwards into a usable household archive.</p></div>
+      </div>
+      <img src="/guides/images/doctor-handshake.webp" alt="Evionex health record and care illustration" loading="lazy" width="900" height="600">
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">In depth</p>
+    <h2>Building a record you can actually use</h2>
+    <div class="prose">
+      <p>Household health admin multiplies when several people are involved. One profile per person keeps doses, milestones, reports and family history from blending together, while permissioned sharing lets a caregiver help exactly where needed. The right default is minimum necessary access, reviewed whenever a routine changes.</p><p>Caregivers often coordinate across cities and hospitals. A dated, exportable timeline means a relative stepping in for a visit can see the current medicine list and recent reports without a pile of forwarded PDFs. That clarity is especially valuable for elder care and for parents managing a child's routine.</p><p>Family history is another record worth building once and updating over time. Writing down conditions, relationships and approximate ages on both sides of the family gives a clinician useful context and keeps the information ready for future appointments.</p>
+    </div>
+    <div style="margin-top:24px;overflow-x:auto">
+      <table>
+        <thead><tr><th>Signal</th><th>In Evio Life</th><th>Why it helps</th></tr></thead>
+        <tbody><tr><td><strong>Profiles</strong></td><td>Family groups</td><td>Keep each person's records distinct</td></tr><tr><td><strong>Caregivers</strong></td><td>Permissioned sharing</td><td>Help without exposing unrelated history</td></tr><tr><td><strong>Documents</strong></td><td>Exportable timeline</td><td>Bring an organised record to appointments</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">In the app</p>
+    <h2>See the screens behind this guide</h2>
+    <div class="gallery">
+      <figure class="shot"><img src="/guides/images/meds_family.webp" alt="One profile per family member" loading="lazy" width="520" height="1100"><p>One profile per family member</p></figure><figure class="shot"><img src="/guides/images/repository.webp" alt="Household documents in one repository" loading="lazy" width="520" height="1100"><p>Household documents in one repository</p></figure><figure class="shot"><img src="/guides/images/sharing.webp" alt="Permissioned sharing with caregivers" loading="lazy" width="520" height="1100"><p>Permissioned sharing with caregivers</p></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="feature">
+      <div>
+        <span class="pill">Evio Life</span>
+        <h2 style="margin-top:14px">Put it into practice with Repository and family groups</h2>
+        <p>Keep your daily logs, reports and reminders in one permissioned health timeline that you control and can export anytime.</p>
+        <ul>
+          <li>One profile for meals, training, medicines and reports</li>
+          <li>Permissioned family sharing and secure document repository</li>
+          <li>Free to start on Android, with optional Premium depth</li>
+        </ul>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.evionex.genesetu" rel="noopener">Get Evio Life on Google Play</a>
+      </div>
+      <div>
+        <img src="/guides/images/eviolife-logo.webp" alt="Eviolife" style="max-height:56px;width:auto;margin-bottom:16px" loading="lazy">
+        
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Seven day plan</p>
+    <h2>Small steps for your first week</h2>
+    <div class="week">
+      <div><span>Day 1</span><p>Create one folder per family member.</p></div><div><span>Day 2</span><p>Move the last three months of PDFs out of your camera roll and messages.</p></div><div><span>Day 3</span><p>Rename files with date and test type.</p></div><div><span>Day 4 to 7</span><p>Set up family profiles and schedule your first annual export reminder.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">When to ask for help</p>
+    <h2>Troubleshooting and your monthly review</h2>
+    <div class="prose">
+      <p>Review access permissions whenever a household routine changes, such as a child growing older, a caregiver travelling or an elder moving in with relatives. Sharing the minimum necessary information protects trust while still making help possible.</p><p>Set aside a short monthly slot to file new PDFs, update medicine lists and check that your export still opens. Ten calm minutes each month prevents a stressful search during an appointment.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Questions</p>
+    <h2>Frequently asked questions</h2>
+    <details><summary>Can I keep documents for several people in one account?</summary><p>Yes. Family groups let each member keep a distinct, permissioned record.</p></details><details><summary>Are scanned documents searchable?</summary><p>You can organise uploads by title and date, and keep the original file in the repository.</p></details><details><summary>Can I keep documents for several people in one account?</summary><p>Yes. Family groups let each member keep a distinct and permissioned record.</p></details><details><summary>Is a screenshot enough for a lab report?</summary><p>The original PDF is better because it preserves small print, units and reference ranges.</p></details><details><summary>Can I export my family records?</summary><p>Yes. Your repository is exportable so you always keep an independent copy.</p></details>
+  </section>
+
+  <section>
+    <p class="eyebrow">Summary</p>
+    <h2>Key takeaways</h2>
+    <ul class="takeaways">
+      <li>Give each person a distinct profile so schedules never blend together.</li><li>Use permissioned sharing so caregivers help without broad access.</li><li>Export your household repository periodically and keep your own backup.</li>
+      <li>Discuss test results, symptoms and treatment decisions with a qualified clinician.</li>
+    </ul>
+  </section>
+
+  <section class="related">
+    <p class="eyebrow">Keep reading</p>
+    <h2>Related guides</h2>
+    <div class="grid-3">
+      <a class="card" href="https://www.evionex.com/guides/how-to-organise-family-medicine-schedules/"><img src="/guides/images/family.webp" alt="How to Organise Medicine Schedules for a Family" loading="lazy" width="520" height="1100"><div class="card-body"><span class="pill">Family</span><h3 style="margin-top:10px">How to Organise Medicine Schedules for a Family</h3></div></a><a class="card" href="https://www.evionex.com/guides/parent-mode-child-health-milestone-tracking/"><img src="/guides/images/family.webp" alt="Parent Mode: Tracking Child Milestones and Daily Habits" loading="lazy" width="520" height="1100"><div class="card-body"><span class="pill">Family</span><h3 style="margin-top:10px">Parent Mode: Tracking Child Milestones and Daily Habits</h3></div></a><a class="card" href="https://www.evionex.com/guides/how-to-share-health-records-with-a-doctor/"><img src="/guides/images/family.webp" alt="How to Share Health Records With a Doctor Before an Appointment" loading="lazy" width="520" height="1100"><div class="card-body"><span class="pill">Family</span><h3 style="margin-top:10px">How to Share Health Records With a Doctor Before an Appointment</h3></div></a>
+    </div>
+  </section>
+
+  <div class="disclaimer"><strong>Educational information only.</strong> Evio Life is a personal health record and habit tool, not a medical device or diagnostic service. Nothing on this page replaces advice from a qualified clinician. Always discuss test results, symptoms and medication decisions with your doctor or pharmacist.</div>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Family Health Record Organisation: A Simple Household System","description":"A good household health system keeps one folder per person, then sorts documents into simple categories such as reports, prescriptions and scans. Naming files with the date and test type makes search reliable months later. Exporting an annual backup ensures the family owns a copy outside any single app.","mainEntityOfPage":"https://www.evionex.com/guides/family-health-record-organisation-guide/","image":["https://www.evionex.com/guides/images/family.webp"],"author":{"@type":"Organization","name":"Evionex Private Limited","url":"https://www.evionex.com"},"publisher":{"@type":"Organization","name":"Evionex Private Limited","url":"https://www.evionex.com"},"about":"Family","inLanguage":"en-IN","wordCount":606},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I keep documents for several people in one account?","acceptedAnswer":{"@type":"Answer","text":"Yes. Family groups let each member keep a distinct, permissioned record."}},{"@type":"Question","name":"Are scanned documents searchable?","acceptedAnswer":{"@type":"Answer","text":"You can organise uploads by title and date, and keep the original file in the repository."}},{"@type":"Question","name":"Can I keep documents for several people in one account?","acceptedAnswer":{"@type":"Answer","text":"Yes. Family groups let each member keep a distinct and permissioned record."}},{"@type":"Question","name":"Is a screenshot enough for a lab report?","acceptedAnswer":{"@type":"Answer","text":"The original PDF is better because it preserves small print, units and reference ranges."}},{"@type":"Question","name":"Can I export my family records?","acceptedAnswer":{"@type":"Answer","text":"Yes. Your repository is exportable so you always keep an independent copy."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.evionex.com/"},{"@type":"ListItem","position":2,"name":"Health Guides","item":"https://www.evionex.com/guides/"},{"@type":"ListItem","position":3,"name":"Family Health Record Organisation: A Simple Household System","item":"https://www.evionex.com/guides/family-health-record-organisation-guide/"}]}]</script>
 </div></main>
-<footer><div class="wrap">Evionex Private Limited. Educational content only, not medical advice. <a href="https://www.evionex.com/privacy-policy">Privacy policy</a>.</div></footer>
+
+<footer><div class="container">
+  <span>© 2026 Evionex Private Limited. Educational content only, not medical advice.</span>
+  <div class="foot-links"><a href="https://www.evionex.com/who-we-are">About</a><a href="https://www.evionex.com/products">Products</a><a href="https://www.evionex.com/privacy-policy">Privacy Policy</a><a href="https://www.evionex.com/contact">Contact</a></div>
+</div></footer>
 </body>
 </html>
